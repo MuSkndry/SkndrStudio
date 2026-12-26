@@ -75,6 +75,209 @@
  ],
  "projects": [
   {
+   "id": "alboon",
+   "show": true,
+   "featured": true,
+   "flag": true,
+   "group": "brand",
+   "name": {
+    "ar": "ألبون",
+    "en": "Alboon"
+   },
+   "year": "2017",
+   "kind": {
+    "ar": "علامة كاملة",
+    "en": "Full brand"
+   },
+   "line": {
+    "ar": "بدأت بأربعة متابعين، واليوم يتابعها أكثر من 124 ألفًا.",
+    "en": "It started with four followers. Today more than 124,000 follow it."
+   },
+   "story": {
+    "ar": "ألبون علامة مصرية للمراتب والمفارش، بدأت سنة 2017. كنت معها من أول يوم: الاسم، ثم الشعار، ثم كل ما يراه العميل بعدهما.\nالشعار حرف A مبني من أربع قطع مستقيمة ولون أزرق واحد. بسيط بما يكفي ليُقرأ على ملصق مخدة صغير، ويملأ واجهة عبوة كاملة.\nومن الشعار خرج كل شيء: التغليف والمطبوعات، والصور والفيديوهات، والسوشيال ميديا، والفعاليات، والكومباني بروفايل، والموقع. كل قطعة تقول الوعد نفسه: «More Comfort, More Love».",
+    "en": "Alboon is an Egyptian mattress and bed linen brand that started in 2017. I was there from day one: the name, then the logo, then everything a customer sees after them.\nThe logo is a letter A built from four straight pieces in a single blue. It is simple enough to read on a small pillow label, and strong enough to fill the front of a pack.\nEverything else grew out of it: packaging and print, pictures and videos, social media, events, the company profile and the website. Every piece makes the same promise: “More Comfort, More Love”."
+   },
+   "scope": {
+    "ar": "الاسم والشعار\nالتغليف والمطبوعات\nالسوشيال ميديا\nالفيديوهات\nالفعاليات\nالكومباني بروفايل\nالموقع",
+    "en": "Name and logo\nPackaging and print\nSocial media\nVideos\nEvents\nCompany profile\nWebsite"
+   },
+   "growth": {
+    "from": 4,
+    "to": 124000,
+    "label": {
+     "ar": "متابع على إنستغرام، والبداية كانت 4",
+     "en": "followers on Instagram, starting from 4"
+    },
+    "shape": "M369 4 308 107 248 209 122 425 60 529 0 426 188 106 248 4 250 0 366 0 369 4ZM616 425 616 425 555 528 495 425 393 251 381 231 320 128 381 25 441 128 453 148 616 425ZM267 425 205 529 84 529 146 425 267 425ZM436 529 230 529 291 425 333 353 375 425 436 529Z"
+   },
+   "link": "https://alboon.com",
+   "insta": "https://www.instagram.com/alboonbed",
+   "color": "#024d84",
+   "parts": [
+    {
+     "id": "web",
+     "name": {
+      "ar": "الموقع",
+      "en": "The website"
+     }
+    },
+    {
+     "id": "pack",
+     "name": {
+      "ar": "التغليف",
+      "en": "Packaging"
+     }
+    },
+    {
+     "id": "photo",
+     "name": {
+      "ar": "صور المنتجات",
+      "en": "Product pictures"
+     }
+    },
+    {
+     "id": "social",
+     "name": {
+      "ar": "السوشيال ميديا والحملات",
+      "en": "Social media and campaigns"
+     }
+    }
+   ],
+   "pics": [
+    {
+     "src": "img/alboon-0.webp",
+     "w": 1600,
+     "h": 1200
+    },
+    {
+     "src": "img/alboon-1.webp",
+     "w": 1600,
+     "h": 667,
+     "part": "web"
+    },
+    {
+     "src": "img/alboon-2.webp",
+     "w": 1600,
+     "h": 667,
+     "part": "web"
+    },
+    {
+     "src": "img/alboon-3.webp",
+     "w": 1600,
+     "h": 667,
+     "part": "web"
+    },
+    {
+     "src": "img/alboon-4.webp",
+     "w": 1600,
+     "h": 667,
+     "part": "web"
+    },
+    {
+     "src": "img/alboon-5.webp",
+     "w": 1600,
+     "h": 667,
+     "part": "web"
+    },
+    {
+     "src": "img/alboon-6.webp",
+     "w": 1600,
+     "h": 667,
+     "part": "web"
+    },
+    {
+     "src": "img/alboon-7.webp",
+     "w": 1600,
+     "h": 1600,
+     "part": "pack"
+    },
+    {
+     "src": "img/alboon-8.webp",
+     "w": 1024,
+     "h": 1024,
+     "part": "pack"
+    },
+    {
+     "src": "img/alboon-9.webp",
+     "w": 1600,
+     "h": 1600,
+     "part": "pack"
+    },
+    {
+     "src": "img/alboon-10.webp",
+     "w": 1195,
+     "h": 1600,
+     "part": "pack"
+    },
+    {
+     "src": "img/alboon-11.webp",
+     "w": 1024,
+     "h": 1024,
+     "part": "photo"
+    },
+    {
+     "src": "img/alboon-12.webp",
+     "w": 1600,
+     "h": 1600,
+     "part": "photo"
+    },
+    {
+     "src": "img/alboon-13.webp",
+     "w": 1600,
+     "h": 1600,
+     "part": "photo"
+    },
+    {
+     "src": "img/alboon-14.webp",
+     "w": 1600,
+     "h": 1600,
+     "part": "photo"
+    },
+    {
+     "src": "img/alboon-15.webp",
+     "w": 610,
+     "h": 500,
+     "part": "social"
+    },
+    {
+     "src": "img/alboon-16.webp",
+     "w": 392,
+     "h": 392,
+     "part": "social"
+    },
+    {
+     "src": "img/alboon-17.webp",
+     "w": 392,
+     "h": 392,
+     "part": "social"
+    },
+    {
+     "src": "img/alboon-18.webp",
+     "w": 372,
+     "h": 500,
+     "part": "social"
+    },
+    {
+     "src": "img/alboon-19.webp",
+     "w": 500,
+     "h": 500,
+     "part": "social"
+    },
+    {
+     "src": "img/alboon-20.webp",
+     "w": 390,
+     "h": 392,
+     "part": "social"
+    },
+    {
+     "src": "img/alboon-22.webp",
+     "w": 398,
+     "h": 248,
+     "part": "social"
+    }
+   ]
+  },
+  {
    "id": "egytal",
    "show": true,
    "featured": true,

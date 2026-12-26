@@ -70,8 +70,18 @@ const st=$('#stats');let counted=preview||still;const fmt=n=>Math.round(n).toLoc
 function stats(){st.innerHTML=D.stats.map(s=>`<div><b dir="ltr"><i>+</i><span style="min-width:${fmt(s.n).length*.62}em">${counted?fmt(s.n):0}</span></b><p>${esc(tx(s.label))}</p></div>`).join('')}
 function count(){if(counted)return;counted=true;$$('span',st).forEach((s,i)=>{const n=D.stats[i].n,t0=performance.now()+i*130,ms=1500;const f=t=>{const k=Math.max(0,Math.min(1,(t-t0)/ms)),v=n*(1-Math.pow(1-k,4));s.textContent=fmt(v);if(k<1){if(!i||i===2)SND.play('count',Math.round(k*12),85);requestAnimationFrame(f)}else{s.parentNode.animate([{transform:'scale(1.14)'},{transform:'none'}],{duration:520,easing:SP});SND.play('step',i%4)}};requestAnimationFrame(f)})}
 
+/* ---------- the main project: a section of its own, with its audience growing dot by dot ---------- */
+const flag=$('#flag'),FP=W.find(p=>p.flag),lines=o=>tx(o).split('\n').map(t=>t.trim()).filter(Boolean),aud=p=>!!(p.growth&&p.growth.to>0);let fg=null,grown=preview||still;
+const counter=p=>`<p class="cnt"><b dir="ltr"><span>${fmt(p.growth.from)}</span></b><small>${esc(tx(p.growth.label))}</small></p>`, scope=p=>p.scope&&lines(p.scope).length?`<ul class="scope">${lines(p.scope).map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:'';
+const note=p=>`<p class="key">${L.dots(p.growth.from)}</p>`, insta=p=>url(p.insta)?`<a class="btn line" href="${esc(url(p.insta))}" target="_blank" rel="noopener">${L.insta}</a>`:'';
+// the canvas and its number work as a pair, here and on the project's own page
+function growth(box,p){const out=$('.cnt span',box),n=p.growth;let v=-1,beat=0;return GROW.make($('canvas',box),{from:n.from,to:n.to,shape:n.shape,onCount(x){const t=fmt(x);if(t===v)return;v=t;out.textContent=t;out.parentNode.classList.toggle('full',x>=n.to);if(x<n.to&&x>n.from)SND.play('count',Math.min(12,++beat>>2),85)},onEnd(){if(beat){beat=0;SND.play('ok')}}})}
+function feature(){flag.hidden=!FP;if(!FP)return;const p=FP,g=aud(p),seen={},pics=[p.pics[0],...p.pics.slice(1).filter(x=>x.w>700&&x.part&&!seen[x.part]&&(seen[x.part]=1))].slice(0,4);flag.style.setProperty('--c',col(p.color));flag.classList.toggle('lt',!dark(p.color));
+  flag.innerHTML=`<div class="fx${g?'':' solo'}"><div class="tx"><p class="tag">${L.flag}</p><h2>${esc(tx(p.name))}</h2>${g?counter(p):''}<p>${rich(tx(p.story).split('\n')[0]||tx(p.line))}</p>${scope(p)}<p class="row"><button type="button" class="btn white" data-p="${esc(p.id)}">${L.full}</button>${insta(p)}</p></div>${g?`<div class="cv"><canvas aria-hidden="true"></canvas>${note(p)}</div>`:''}</div><div class="strip">${pics.map(x=>`<button type="button" data-p="${esc(p.id)}" data-cur="cOpen" aria-label="${esc(tx(p.name))}"><img src="${esc(pic(x.src,'-s'))}" alt="" loading="lazy" decoding="async"${x.w>x.h*2?' style="object-position:22% 50%"':''}></button>`).join('')}</div>`;
+  if(g){fg=growth(flag,p);if(grown)fg.rest();else fg.start()}}
+
 /* ---------- the deck of selected projects ---------- */
-const deck=$('#deck');let cards=[],land=[],landed=0;const F=W.filter(p=>p.featured);
+const deck=$('#deck');let cards=[],land=[],landed=0;const F=W.filter(p=>p.featured&&p!==FP);
 function build(){deck.innerHTML=F.map((p,i)=>`<button type="button" class="pj card" data-p="${esc(p.id)}" data-cur="cOpen" style="--i:${i};--c:${col(p.color)}"><span class="in"><span class="pic"><img class="fit" style="--ar:${p.pics[0].w/p.pics[0].h}" src="${esc(pic(p.pics[0].src,'-s'))}" alt="" ${i>1?'loading="lazy"':''} decoding="async"></span><span class="say"><span class="cap"><b>${esc(tx(p.name))}</b><i>${meta(p)}</i></span><em>${esc(tx(p.line))}</em><span class="story">${rich(tx(p.story).split('\n').slice(0,2).join(' '))}</span><u>${L.more}</u></span></span></button>`).join('');
   cards=[...deck.children];cards.forEach(c=>FX.tilt($('.pic',c),$('.fit',c),7));measure()}
 // where each card lands, worked out once so scrolling costs nothing
@@ -95,16 +105,21 @@ $('#wall').innerHTML=LOGOS.map(([k,n])=>`<div role="img" aria-label="${n}"><i st
 const pro=$('#pro'),sheet=$('#sheet');let cur=null,closing=false,pushed=false;
 const grow=(img,a,back)=>{const r=img.getBoundingClientRect(),k=[{transform:`translate(${a.left-r.left}px,${a.top-r.top}px) scale(${a.width/r.width},${a.height/r.height})`},{transform:'none'}];if(back)k.reverse();return img.animate(k,{duration:back?300:560,easing:back?E:O,fill:back?'forwards':'none'}).finished};
 const seen=r=>r&&r.width&&r.bottom>0&&r.top<innerHeight;
+// pictures can be sorted into named parts; small old pictures sit in a tighter grid so they stay sharp
+const shots=p=>{const parts=[...(p.parts||[]),{id:''}],known=new Set(parts.map(x=>x.id)),rest=p.pics.slice(1);return parts.map(t=>{const l=rest.filter(x=>t.id?x.part===t.id:!x.part||!known.has(x.part));if(!l.length)return '';const sm=l.every(x=>x.w<=700);
+  return `${t.id?`<h3 class="part">${esc(tx(t.name))}</h3>`:''}<div class="shots${sm?' sm':''}">${l.map(x=>`<img src="${esc(pic(x.src,'-s'))}" srcset="${esc(pic(x.src,'-s'))} ${Math.min(900,x.w)}w${x.w>900?`, ${esc(x.src)} ${x.w}w`:''}" sizes="${sm?'(max-width:860px) 50vw, 260px':'(max-width:860px) 100vw, 540px'}" width="${x.w}" height="${x.h}" style="background:${col(p.color)}" alt="" loading="lazy" decoding="async">`).join('')}</div>`}).join('')};
 function fill(p){cur=p;const i=W.indexOf(p),n=W[(i+1)%W.length],h=p.pics[0],u=url(p.link),g=D.groups.find(g=>g.id===p.group);$('#pn').textContent=tx(p.name);$('#pk').innerHTML=meta(p);
   const rows=[[L.year,p.year],[L.kind,tx(p.kind)],[L.field,g?tx(g.name):'']].filter(r=>r[1]);
-  sheet.innerHTML=`<div class="hero" style="--c:${col(p.color)}"><img src="${esc(pic(h.src,'-s'))}" width="${h.w}" height="${h.h}" style="--ar:${h.w/h.h}" alt="${esc(tx(p.name))}"></div><div class="case"><div><h2>${esc(tx(p.line))}</h2>${tx(p.story).split('\n').filter(Boolean).map(t=>`<p>${rich(t)}</p>`).join('')}${u?`<p class="row"><a class="btn dark" href="${esc(u)}" target="_blank" rel="noopener">${/behance\.net/.test(u)?L.beh:L.visit}</a></p>`:''}</div><dl>${rows.map(r=>`<div><dt>${r[0]}</dt><dd>${esc(r[1])}</dd></div>`).join('')}</dl></div><div class="shots">${p.pics.slice(1).map(x=>`<img src="${esc(pic(x.src,'-s'))}" srcset="${esc(pic(x.src,'-s'))} 900w, ${esc(x.src)} ${Math.max(901,x.w)}w" sizes="(max-width:860px) 100vw, 540px" width="${x.w}" height="${x.h}" style="background:${col(p.color)}" alt="" loading="lazy" decoding="async">`).join('')}</div><button type="button" class="nx" data-p="${esc(n.id)}"><span>${L.next}</span><b>${esc(tx(n.name))}</b><img src="${esc(pic(n.pics[0].src,'-t'))}" alt="" style="background:${col(n.color)}"></button>`;
+  sheet.innerHTML=`<div class="hero" style="--c:${col(p.color)}"><img src="${esc(pic(h.src,'-s'))}" width="${h.w}" height="${h.h}" style="--ar:${h.w/h.h}" alt="${esc(tx(p.name))}"></div><div class="case"><div><h2>${esc(tx(p.line))}</h2>${tx(p.story).split('\n').filter(Boolean).map(t=>`<p>${rich(t)}</p>`).join('')}${scope(p)}${u||url(p.insta)?`<p class="row">${u?`<a class="btn dark" href="${esc(u)}" target="_blank" rel="noopener">${/behance\.net/.test(u)?L.beh:p.insta?L.site:L.visit}</a>`:''}${insta(p)}</p>`:''}</div><dl>${rows.map(r=>`<div><dt>${r[0]}</dt><dd>${esc(r[1])}</dd></div>`).join('')}</dl></div>${aud(p)?`<div class="grow${dark(p.color)?'':' lt'}" style="--c:${col(p.color)}"><div class="tx">${counter(p)}${note(p)}</div><canvas aria-hidden="true"></canvas></div>`:''}${shots(p)}<button type="button" class="nx" data-p="${esc(n.id)}"><span>${L.next}</span><b>${esc(tx(n.name))}</b><img src="${esc(pic(n.pics[0].src,'-t'))}" alt="" style="background:${col(n.color)}"></button>`;
   const im=$('.hero img',sheet),big=new Image();if(!/^blob:/.test(h.src)&&innerWidth*Math.min(2,devicePixelRatio||1)>900){big.src=h.src;big.decode().then(()=>{if(cur===p)im.src=big.src}).catch(()=>{})}sheet.scrollTop=0;return im}
+// called once the page is open, because the canvas needs its size
+function grows(p){const b=$('.grow',sheet);if(!b)return;const g=growth(b,p);g.start();if(!still)new IntersectionObserver((v,o)=>{if(v[0].isIntersecting){o.disconnect();g.play()}},{root:sheet,threshold:.45}).observe(b)}
 function openPro(id,from,push=true){const p=byId(id);if(!p)return;SND.play('open');FX.peek.hide();const was=pro.open,im=fill(p);
   if(push&&!preview){if(was)history.replaceState(null,'','#p/'+id);else{history.pushState(null,'','#p/'+id);pushed=true}}
-  if(!was)pro.showModal();sheet.focus({preventScroll:true});if(still)return;const a=from&&from.getBoundingClientRect();
+  if(!was)pro.showModal();sheet.focus({preventScroll:true});grows(p);if(still)return;const a=from&&from.getBoundingClientRect();
   if(!was)pro.animate([{opacity:0},{opacity:1}],{duration:200});if(seen(a))grow(im,a);else im.animate([{opacity:0,transform:'translateY(50px) scale(.95)'},{opacity:1,transform:'none'}],{duration:560,easing:O});
   $('.case',sheet).animate([{opacity:0,transform:'translateY(40px)'},{opacity:1,transform:'none'}],{duration:620,delay:140,easing:O,fill:'backwards'})}
-async function shut(){if(closing||!pro.open)return;closing=true;SND.play('close');if(!still){const c=deck.querySelector(`[data-p="${CSS.escape(cur.id)}"] img`),a=c&&c.getBoundingClientRect();if(sheet.scrollTop<60&&seen(a)){$('.case',sheet).style.opacity=0;await grow($('.hero img',sheet),a,true)}else await pro.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(40px) scale(.97)'}],{duration:220,easing:'ease-in'}).finished}pro.close();sheet.innerHTML='';closing=false}
+async function shut(){if(closing||!pro.open)return;closing=true;SND.play('close');if(!still){const c=$(`:is(#flag,#deck) [data-p="${CSS.escape(cur.id)}"] img`),a=c&&c.getBoundingClientRect();if(sheet.scrollTop<60&&seen(a)){$('.case',sheet).style.opacity=0;await grow($('.hero img',sheet),a,true)}else await pro.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(40px) scale(.97)'}],{duration:220,easing:'ease-in'}).finished}pro.close();sheet.innerHTML='';closing=false}
 const closePro=()=>{if(pushed){pushed=false;history.back()}else{if(location.hash.startsWith('#p/'))history.replaceState(null,'',location.pathname+location.search);shut()}};
 const route=()=>{const m=location.hash.match(/^#p\/(.+)$/);if(m){let id=m[1];try{id=decodeURIComponent(id)}catch(e){}if(!pro.open||cur.id!==id)openPro(id,null,false)}else{pushed=false;shut()}};addEventListener('popstate',route);
 $('.x',pro).onclick=closePro;pro.addEventListener('cancel',e=>{e.preventDefault();closePro()});
@@ -127,7 +142,7 @@ $('#copy').onclick=async()=>{const b=$('#copy');let ok=true;try{await navigator.
 /* ---------- bottom bar ---------- */
 const dk=$$('a',dock);let di=0;const setDock=()=>{dock.style.setProperty('--k',flip(di,5));dk.forEach((a,i)=>i===di?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
 const eye=new IntersectionObserver(v=>{for(const e of v)if(e.isIntersecting){di=+e.target.dataset.n;setDock()}},{rootMargin:'-45% 0px -54.9% 0px'});
-[['#banner',0],['#stats',0],['#work',1],['#all',1],['#serve',2],['#logos',2],['#mark',2],['#about',3],['#contact',4]].forEach(([s,i])=>{$(s).dataset.n=i;eye.observe($(s))});dk[0].onclick=e=>{e.preventDefault();scrollTo({top:0,behavior:still?'instant':'smooth'})};
+[['#banner',0],['#stats',0],['#flag',1],['#work',1],['#all',1],['#serve',2],['#logos',2],['#mark',2],['#about',3],['#contact',4]].forEach(([s,i])=>{$(s).dataset.n=i;eye.observe($(s))});dk[0].onclick=e=>{e.preventDefault();scrollTo({top:0,behavior:still?'instant':'smooth'})};
 // blocks rise into place once
 const up=new IntersectionObserver(v=>v.forEach(e=>{if(e.isIntersecting){up.unobserve(e.target);if(!still)e.target.animate([{opacity:.2,transform:'translateY(46px) scale(.97)'},{opacity:1,transform:'none'}],{duration:640,easing:O})}}),{rootMargin:'0px 0px -4% 0px'});
 
@@ -138,12 +153,12 @@ function setLang(l){lang=l;L=T[l];const X=l==='en'?EN:AR;root.lang=l;root.dir=l=
   $$('[data-i]').forEach(e=>e.innerHTML=X[e.dataset.i]);$$('[data-l]').forEach(e=>e.setAttribute('aria-label',X[e.dataset.l]));idea.placeholder=X.ph;$('#about img').alt=X.lMe;$('#contact img').alt=X.lEye;
   const b=$('#lang');b.textContent=l==='en'?'ع':'EN';b.lang=l==='en'?'ar':'en';b.setAttribute('aria-label',l==='en'?'التبديل إلى العربية':'Switch to English');
   const v=l==='en'?'':'-ar';if(!vid.getAttribute('src').endsWith(`reel${v}.mp4`)){vid.src=`reel${v}.mp4`}vid.poster=$('img',play).src=`reel-poster${v}.jpg`;
-  bi=0;banners();slides.scrollTo({left:0,behavior:'instant'});stats();build();index();services();four.style.setProperty('--k',flip(cs4-1,4));chips();mean(pi);stepText();setDock();FX.dots.layout();ORBIT.layout();measure()}
+  bi=0;banners();slides.scrollTo({left:0,behavior:'instant'});stats();feature();build();index();services();four.style.setProperty('--k',flip(cs4-1,4));chips();mean(pi);stepText();setDock();FX.dots.layout();ORBIT.layout();measure()}
 // the new look opens in a circle out of the button that was pressed
 function reveal(b,f){if(!document.startViewTransition||still)return f();const [x,y]=mid(b),r=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));document.startViewTransition(f).ready.then(()=>root.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${r}px at ${x}px ${y}px)`]},{duration:520,easing:E,pseudoElement:'::view-transition-new(root)'})).catch(()=>{})}
 $('#lang').onclick=e=>{SND.play('mode',0);reveal(e.currentTarget,()=>{const l=lang==='ar'?'en':'ar';save('skndr-lang',l);setLang(l)})};
 $('#mode').onclick=e=>{const m=root.dataset.mode==='dark'?'light':'dark';SND.play('mode',m==='dark'?1:0);reveal(e.currentTarget,()=>{root.dataset.mode=m;save('skndr-mode',m);FX.cloth.paint()})};
-let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==rw){rw=innerWidth;measure();FX.dots.layout();ORBIT.layout()}});addEventListener('load',measure);document.fonts.ready.then(measure);
+let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==rw){rw=innerWidth;measure();FX.dots.layout();ORBIT.layout();fg&&fg.layout()}});addEventListener('load',measure);document.fonts.ready.then(measure);
 
 /* ---------- opening: the icon is drawn, becomes the banner, and its dots grow into the big mark ---------- */
 async function opening(){const load=$('#load'),open=()=>{root.classList.remove('loading');load.remove()};if(still||preview){open();return}
@@ -155,6 +170,7 @@ async function opening(){const load=$('#load'),open=()=>{root.classList.remove('
 ORBIT.init($('#orbit'),banner);FX.dots.init($('#dots'),banner);step(4);setLang(lang);scrollTo(0,0);
 await opening();measure();$$('#srv>.card,.duo>.card,#wall,#play').forEach(e=>up.observe(e));
 new IntersectionObserver((v,o)=>{if(v[0].isIntersecting){o.disconnect();count()}},{threshold:.5}).observe(st);
+if(fg&&!grown)new IntersectionObserver((v,o)=>{if(v[0].isIntersecting){o.disconnect();grown=true;fg.play()}},{threshold:.6}).observe($('.cv',flag));
 if(!still)new IntersectionObserver((v,o)=>{if(v[0].isIntersecting){o.disconnect();build4()}},{threshold:.7}).observe($('#draft'));
 if(location.hash.startsWith('#p/'))route();else if(/^#[a-z]+$/.test(location.hash)&&$(location.hash))$(location.hash).scrollIntoView({behavior:'instant'});
 })();
