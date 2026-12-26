@@ -75,8 +75,8 @@ document.documentElement.addEventListener('pointerleave',()=>blob.hide&&blob.hid
 
 /* ---------- the picture that follows the mouse over the list ---------- */
 const peek=(()=>{const el=document.getElementById('peek');if(!mouse||still){el.remove();return{show(){},hide(){}}}
-  let x=0,y=0,r=0,on=false;function tick(dt){const f=1-Math.exp(-11*dt),dx=P.x-x,dy=P.y-y;x+=dx*f;y+=dy*f;r+=(Math.max(-14,Math.min(14,dx*.09))-r)*f;el.style.transform=`translate(${x}px,${y}px) rotate(${r}deg)`;return on||Math.abs(dx)+Math.abs(dy)>.5}
-  return{show(src,c){if(!on){x=P.x;y=P.y}on=true;el.classList.add('on');let im=[...el.children].find(i=>i.dataset.s===src);if(!im){im=new Image();im.dataset.s=src;im.src=src;im.style.background=c;el.append(im);if(el.children.length>8)el.firstChild.remove()}else el.append(im);im.animate([{clipPath:'inset(100% 0 0 0)'},{clipPath:'inset(0)'}],{duration:380,easing:'cubic-bezier(.16,1,.3,1)'});go(tick)},hide(){on=false;el.classList.remove('on')}}})();
+  let x=0,y=0,r=0,on=false;function tick(dt){const f=1-Math.exp(-11*dt),dx=P.x-x,dy=P.y-y;x+=dx*f;y+=dy*f;r+=(Math.max(-14,Math.min(14,dx*.09))-r)*f;el.style.transform=`translate(${x}px,${y}px) rotate(${r}deg)`;return Math.abs(dx)+Math.abs(dy)>.3||Math.abs(r)>.2}
+  return{show(src,c){if(!on){x=P.x;y=P.y}on=true;el.classList.add('on');let im=[...el.children].find(i=>i.dataset.s===src);if(!im){im=new Image();im.dataset.s=src;im.src=src;im.style.background=c;el.append(im);if(el.children.length>8)el.firstChild.remove()}else el.append(im);im.animate([{clipPath:'inset(100% 0 0 0)'},{clipPath:'inset(0)'}],{duration:380,easing:'cubic-bezier(.16,1,.3,1)'});go(tick)},move(){if(on)go(tick)},hide(){on=false;el.classList.remove('on')}}})();
 
 /* ---------- a shaken mouse, or a tap on the mark, throws the projects ---------- */
 let busy=0;const toss=(px,py)=>{const now=performance.now();if(still||now-busy<1400||!FX.covers.length)return;busy=now;SND.play('toss');const box=document.getElementById('toss'),w=innerWidth>860?128:84,floor=innerHeight-10;
@@ -90,7 +90,7 @@ let busy=0;const toss=(px,py)=>{const now=performance.now();if(still||now-busy<1
 let turns=[],dir=0,lt=0;
 addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const t=e.timeStamp,dt=Math.max(1,t-lt),dx=e.clientX-P.x,dy=e.clientY-P.y;if(P.x>-900){P.sp=P.sp*.7+Math.hypot(dx,dy)/dt*.3;
     const s=Math.abs(dx)>6?Math.sign(dx):0;if(s&&s!==dir){dir=s;if(P.sp>1.1)turns.push(t);turns=turns.filter(q=>t-q<750);if(turns.length>=5&&!document.querySelector('dialog[open]')){turns=[];toss(e.clientX,e.clientY);cloth.hit(1500)}}}
-  lt=t;P.x=e.clientX;P.y=e.clientY;cloth.move&&cloth.move();blob.move(e.target)},{passive:true});
+  lt=t;P.x=e.clientX;P.y=e.clientY;cloth.move&&cloth.move();blob.move(e.target);peek.move&&peek.move()},{passive:true});
 addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')cloth.hit()},{passive:true});
 
 /* ---------- cards lean towards the mouse ---------- */
