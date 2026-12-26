@@ -48,12 +48,22 @@ async function build4(){const r=++run;for(const [s,ms] of [[1,430],[2,680],[3,42
 
 /* ---------- banner ---------- */
 const banner=$('#banner'),slides=$('#slides'),pips=$('#pips');let bi=0;
-function banners(){banner.hidden=!BN.length;slides.innerHTML=BN.map((b,i)=>{const im=b.img||b.imgM,t=tx(b.title),x=tx(b.text),u=url(b.link),any=tx(b.tag)||t||x||tx(b.btn),h='h2',side=im&&b.layout==='side';
-    return `<div class="sl${im?' ph':''}${side?' side':im&&any?' sc':''}${im&&!side||dark(b.color)?'':' lt'}" style="--c:${col(b.color)}">${im?`<picture>${b.imgM?`<source media="(max-width:720px)" srcset="${esc(b.imgM)}">`:''}<img src="${esc(b.img||b.imgM)}" alt="${any?'':esc(t)}" ${i?'loading="lazy"':''} decoding="async"></picture>`:''}${any?`<div class="tx">${side?'<i class="mk"></i>':''}${tx(b.tag)?`<p class="tag">${esc(tx(b.tag))}</p>`:''}${t?`<${h}>${esc(t)}</${h}>`:''}${x?`<p>${esc(x)}</p>`:''}${u&&tx(b.btn)?`<p class="row"><a class="btn" href="${esc(u)}"${/^http/.test(u)?' target="_blank" rel="noopener"':''}>${esc(tx(b.btn))}</a></p>`:''}</div>`:u?`<a class="full" href="${esc(u)}" aria-label="${esc(u)}"></a>`:''}</div>`}).join('');
+const words=(b,h,t,x,u,top)=>`<div class="tx">${top}${tx(b.tag)?`<p class="tag">${esc(tx(b.tag))}</p>`:''}${t?`<${h}>${esc(t)}</${h}>`:''}${x?`<p>${esc(x)}</p>`:''}${u&&tx(b.btn)?`<p class="row"><a class="btn" href="${esc(u)}"${/^http/.test(u)?' target="_blank" rel="noopener"':''}>${esc(tx(b.btn))}</a></p>`:''}</div>`;
+function banners(){banner.hidden=!BN.length;slides.innerHTML=BN.map((b,i)=>{const im=b.img||b.imgM,t=tx(b.title),x=tx(b.text),u=url(b.link),any=tx(b.tag)||t||x||tx(b.btn),h='h2',orb=b.layout==='orbit'&&b.img,side=im&&!orb&&b.layout==='side';if(orb&&ORBIT.ok)return `<div class="sl orb${dark(b.color)?'':' lt'}">${words(b,h,t,x,u,'')}</div>`;
+    return `<div class="sl${im?' ph':''}${side?' side':im&&any?' sc':''}${im&&!side||dark(b.color)?'':' lt'}" style="--c:${col(b.color)}">${im?`<picture>${b.imgM?`<source media="(max-width:720px)" srcset="${esc(b.imgM)}">`:''}<img src="${esc(b.img||b.imgM)}" alt="${any?'':esc(t)}" ${i?'loading="lazy"':''} decoding="async"></picture>`:''}${any?words(b,h,t,x,u,side?'<i class="mk"></i>':''):u?`<a class="full" href="${esc(u)}" aria-label="${esc(u)}"></a>`:''}</div>`}).join('');
   pips.innerHTML=BN.length>1?BN.map((_,i)=>`<button type="button" aria-label="${i+1}"></button>`).join(''):'';[...pips.children].forEach((b,i)=>b.onclick=()=>slides.scrollTo({left:slides.clientWidth*i*(lang==='ar'?-1:1),behavior:still?'instant':'smooth'}));slide(bi)}
-function slide(i){bi=i;const b=BN[i];if(!b)return;const im=!!(b.img||b.imgM)&&b.layout!=='side';banner.style.setProperty('--c',col(b.color));banner.classList.toggle('lt',!im&&!dark(b.color));FX.dots.show(!im,dark(b.color)?'#fff':'#17181b',$('.mk',slides.children[i]));$('#hint').textContent=im||still?'':FX.mouse?L.hint:L.hintT;[...pips.children].forEach((p,j)=>j===i?p.setAttribute('aria-current','true'):p.removeAttribute('aria-current'))}
+const isOrb=b=>!!b&&b.layout==='orbit'&&!!b.img&&ORBIT.ok;
+// the cards: selected projects first, then the rest, each with its own thumbnail
+function orbit(b){const n=innerWidth>860?12:10,l=[...W.filter(p=>p.featured),...W.filter(p=>!p.featured)].slice(0,n);return ORBIT.set(l.map(p=>({id:p.id,src:pic(p.pics[0].src,'-s'),color:col(p.color),name:tx(p.name),kind:tx(p.kind)})),b.img,col(b.color),lang==='ar')}
+function slide(i){bi=i;const b=BN[i];if(!b)return;const orb=isOrb(b),im=orb||!!(b.img||b.imgM)&&b.layout!=='side';banner.classList.toggle('orb',orb);if(orb)orbit(b);ORBIT.show(orb);banner.style.setProperty('--c',col(b.color));banner.classList.toggle('lt',(orb||!im)&&!dark(b.color));FX.dots.show(!im,dark(b.color)?'#fff':'#17181b',$('.mk',slides.children[i]));$('#hint').textContent=still?'':orb?L.spin:im?'':FX.mouse?L.hint:L.hintT;[...pips.children].forEach((p,j)=>j===i?p.setAttribute('aria-current','true'):p.removeAttribute('aria-current'))}
 slides.addEventListener('scroll',()=>{const n=Math.round(Math.abs(slides.scrollLeft)/Math.max(1,slides.clientWidth));if(n!==bi&&BN[n]){slide(n);SND.play('swipe')}},{passive:true});
-banner.addEventListener('click',e=>{if(e.target.closest('a,button'))return;const r=banner.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(FX.dots.onMark(x,y)){FX.dots.hit(x,y,2300);FX.toss(e.clientX,e.clientY)}else{FX.dots.hit(x,y);SND.play('hit')}});
+const at=e=>{const r=banner.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]},off=e=>e.target.closest('a,button');let slid=false;
+banner.addEventListener('pointermove',e=>{if(!isOrb(BN[bi]))return;const h=off(e)?null:ORBIT.move(...at(e));if(h&&e.pointerType==='mouse')banner.dataset.cur='cOpen';else delete banner.dataset.cur},{passive:true});
+banner.addEventListener('pointerleave',()=>{ORBIT.leave();delete banner.dataset.cur});
+banner.addEventListener('pointerdown',e=>{slid=false;if(isOrb(BN[bi])&&!off(e)&&(e.pointerType==='mouse'||BN.length<2)){ORBIT.down(at(e)[0]);if(e.pointerType==='mouse')e.preventDefault()}});
+for(const k of['pointerup','pointercancel'])addEventListener(k,e=>{if(ORBIT.up()&&k==='pointerup'){slid=true;SND.play('swipe')}if(e.pointerType!=='mouse')ORBIT.leave()});
+banner.addEventListener('click',e=>{if(off(e))return;const [x,y]=at(e);if(isOrb(BN[bi])){if(slid)return;const h=ORBIT.hit(x,y);if(h)openPro(h.id,{getBoundingClientRect:()=>h.rect});else if(ORBIT.onFace(x,y))FX.toss(e.clientX,e.clientY);return}
+  if(FX.dots.onMark(x,y)){FX.dots.hit(x,y,2300);FX.toss(e.clientX,e.clientY)}else{FX.dots.hit(x,y);SND.play('hit')}});
 
 /* ---------- numbers count up once, when they come into view ---------- */
 const st=$('#stats');let counted=preview||still;const fmt=n=>Math.round(n).toLocaleString('en-US');
@@ -128,21 +138,21 @@ function setLang(l){lang=l;L=T[l];const X=l==='en'?EN:AR;root.lang=l;root.dir=l=
   $$('[data-i]').forEach(e=>e.innerHTML=X[e.dataset.i]);$$('[data-l]').forEach(e=>e.setAttribute('aria-label',X[e.dataset.l]));idea.placeholder=X.ph;$('#about img').alt=X.lMe;$('#contact img').alt=X.lEye;
   const b=$('#lang');b.textContent=l==='en'?'ع':'EN';b.lang=l==='en'?'ar':'en';b.setAttribute('aria-label',l==='en'?'التبديل إلى العربية':'Switch to English');
   const v=l==='en'?'':'-ar';if(!vid.getAttribute('src').endsWith(`reel${v}.mp4`)){vid.src=`reel${v}.mp4`}vid.poster=$('img',play).src=`reel-poster${v}.jpg`;
-  bi=0;banners();slides.scrollTo({left:0,behavior:'instant'});stats();build();index();services();four.style.setProperty('--k',flip(cs4-1,4));chips();mean(pi);stepText();setDock();FX.dots.layout();measure()}
+  bi=0;banners();slides.scrollTo({left:0,behavior:'instant'});stats();build();index();services();four.style.setProperty('--k',flip(cs4-1,4));chips();mean(pi);stepText();setDock();FX.dots.layout();ORBIT.layout();measure()}
 // the new look opens in a circle out of the button that was pressed
 function reveal(b,f){if(!document.startViewTransition||still)return f();const [x,y]=mid(b),r=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));document.startViewTransition(f).ready.then(()=>root.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${r}px at ${x}px ${y}px)`]},{duration:520,easing:E,pseudoElement:'::view-transition-new(root)'})).catch(()=>{})}
 $('#lang').onclick=e=>{SND.play('mode',0);reveal(e.currentTarget,()=>{const l=lang==='ar'?'en':'ar';save('skndr-lang',l);setLang(l)})};
 $('#mode').onclick=e=>{const m=root.dataset.mode==='dark'?'light':'dark';SND.play('mode',m==='dark'?1:0);reveal(e.currentTarget,()=>{root.dataset.mode=m;save('skndr-mode',m);FX.cloth.paint()})};
-let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==rw){rw=innerWidth;measure();FX.dots.layout()}});addEventListener('load',measure);document.fonts.ready.then(measure);
+let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==rw){rw=innerWidth;measure();FX.dots.layout();ORBIT.layout()}});addEventListener('load',measure);document.fonts.ready.then(measure);
 
 /* ---------- opening: the icon is drawn, becomes the banner, and its dots grow into the big mark ---------- */
 async function opening(){const load=$('#load'),open=()=>{root.classList.remove('loading');load.remove()};if(still||preview){open();return}
   icon.animate([{opacity:0,transform:'scale(.6)'},{opacity:1,transform:'none'}],{duration:420,easing:SP});
-  const im=$('.sl img',slides);await Promise.all([drawIcon(),Promise.race([Promise.all([document.fonts.ready,im?im.decode().catch(()=>{}):0]),wait(2200)])]);
+  const im=isOrb(BN[0])?new Image():$('.sl img',slides);if(im&&isOrb(BN[0]))im.src=BN[0].img;await Promise.all([drawIcon(),Promise.race([Promise.all([document.fonts.ready,im?im.decode().catch(()=>{}):0]),wait(2200)])]);
   const a=icon.getBoundingClientRect(),r=banner.getBoundingClientRect();open();
-  if(BN.length){banner.animate([{clipPath:`inset(${a.top-r.top}px ${r.right-a.right}px ${r.bottom-a.bottom}px ${a.left-r.left}px round 25px)`},{clipPath:'inset(0px round 28px)'}],{duration:820,easing:E});FX.dots.from(a.left-r.left+a.width/2,a.top-r.top+a.height/2,56,$('.sl:first-child .mk',slides)?1150:0)}
+  if(BN.length){banner.animate([{clipPath:`inset(${a.top-r.top}px ${r.right-a.right}px ${r.bottom-a.bottom}px ${a.left-r.left}px round 25px)`},{clipPath:'inset(0px round 28px)'}],{duration:820,easing:E});FX.dots.from(a.left-r.left+a.width/2,a.top-r.top+a.height/2,56,$('.sl:first-child .mk',slides)?1150:0);if(isOrb(BN[0])){banner.classList.add('in');setTimeout(()=>banner.classList.remove('in'),1000);ORBIT.burst()}}
   [$('header'),...$$('.sl:first-child .tx>*',slides),st].forEach((e,i)=>e.animate([{opacity:0,transform:'translateY(22px)'},{opacity:1,transform:'none'}],{duration:600,delay:(BN.length?420:0)+i*60,easing:O,fill:'backwards'}));await wait(700)}
-FX.dots.init($('#dots'),banner);step(4);setLang(lang);scrollTo(0,0);
+ORBIT.init($('#orbit'),banner);FX.dots.init($('#dots'),banner);step(4);setLang(lang);scrollTo(0,0);
 await opening();measure();$$('#srv>.card,.duo>.card,#wall,#play').forEach(e=>up.observe(e));
 new IntersectionObserver((v,o)=>{if(v[0].isIntersecting){o.disconnect();count()}},{threshold:.5}).observe(st);
 if(!still)new IntersectionObserver((v,o)=>{if(v[0].isIntersecting){o.disconnect();build4()}},{threshold:.7}).observe($('#draft'));

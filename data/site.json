@@ -21,10 +21,10 @@
     "en": "See the work"
    },
    "link": "#work",
-   "color": "#1c1c1d",
-   "img": "img/me-dark.webp",
-   "imgM": "img/me-dark-s.webp",
-   "layout": "side"
+   "color": "#eff1f3",
+   "img": "img/me-hero.webp",
+   "imgM": "",
+   "layout": "orbit"
   }
  ],
  "stats": [

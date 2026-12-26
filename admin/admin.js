@@ -19,10 +19,10 @@ const remote=ref=>gh(`contents/${FILE}?ref=${ref||BRANCH}`,{raw:true});
 const load=t=>{base=t;D=JSON.parse(t);saved=JSON.stringify(D)};
 
 /* ---------- pictures: resized here, so the site stays quick ---------- */
-async function shrink(img,max,color){const k=Math.min(1,max/Math.max(img.width,img.height)),w=Math.max(1,Math.round(img.width*k)),h=Math.max(1,Math.round(img.height*k)),c=el('canvas',{width:w,height:h}),g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(img,0,0,w,h);
-  const blob=q=>new Promise(r=>c.toBlob(r,q,.84));let b=await blob('image/webp');if(!b||b.type!=='image/webp'){g.globalCompositeOperation='destination-over';g.fillStyle=color||'#ffffff';g.fillRect(0,0,w,h);b=await blob('image/jpeg')}return{b,w,h}}
-async function take(file,name,sizes,color){let im;try{im=await createImageBitmap(file,{imageOrientation:'from-image'})}catch(e){throw new Error('الصورة دي مش مقروءة. استخدم JPG أو PNG أو WebP.')}
-  const out=[],stem=`img/${name}-${Date.now().toString(36)}${Math.random().toString(36).slice(2,5)}`;let first;for(const[z,max]of sizes){const r=await shrink(im,max,color),ext=r.b.type==='image/webp'?'webp':'jpg';first=first||{...r,ext};out.push({path:`${stem}${z}.${ext}`,blob:r.b})}im.close&&im.close();
+async function shrink(img,max,color,clear){const k=Math.min(1,max/Math.max(img.width,img.height)),w=Math.max(1,Math.round(img.width*k)),h=Math.max(1,Math.round(img.height*k)),c=el('canvas',{width:w,height:h}),g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(img,0,0,w,h);
+  const blob=q=>new Promise(r=>c.toBlob(r,q,.84));let b=await blob('image/webp');if((!b||b.type!=='image/webp')&&clear)b=await blob('image/png');else if(!b||b.type!=='image/webp'){g.globalCompositeOperation='destination-over';g.fillStyle=color||'#ffffff';g.fillRect(0,0,w,h);b=await blob('image/jpeg')}return{b,w,h}}
+async function take(file,name,sizes,color,clear){let im;try{im=await createImageBitmap(file,{imageOrientation:'from-image'})}catch(e){throw new Error('الصورة دي مش مقروءة. استخدم JPG أو PNG أو WebP.')}
+  const out=[],stem=`img/${name}-${Date.now().toString(36)}${Math.random().toString(36).slice(2,5)}`;let first;for(const[z,max]of sizes){const r=await shrink(im,max,color,clear),ext={'image/webp':'webp','image/png':'png'}[r.b.type]||'jpg';first=first||{...r,ext};out.push({path:`${stem}${z}.${ext}`,blob:r.b})}im.close&&im.close();
   const u=URL.createObjectURL(first.b);added.set(u,out);return{src:u,w:first.w,h:first.h}}
 const picker=(multi,cb)=>{const i=el('input',{type:'file',accept:'image/*',multiple:multi});i.onchange=async()=>{const f=[...i.files];if(!f.length)return;say('بجهّز الصور...');try{await cb(f)}catch(e){toast(e.message)}touch()};i.click()};
 const PROJ=[['',1600],['-s',900],['-t',260]];
@@ -63,11 +63,11 @@ function edProject(p){const up=(multi,cb)=>picker(multi,async f=>{const r=[];for
     field('رابط المشروع (بيهانس أو موقع)',p,'link',{type:'url',dir:'ltr',placeholder:'https://'}),
     el('div',{class:'row'},sw('ظاهر في الموقع',p,'show'),sw('مختار في أول الأعمال',p,'featured')),
     more('النسخة الإنجليزية (اختياري)',el('p',{class:'note'},'لو سبتها فاضية، الموقع الإنجليزي بيعرض العربي مكانها.'),eng('Project name',p,'name'),eng('Type of work',p,'kind'),eng('One line',p,'line',{area:2}),eng('Story',p,'story',{area:6})))}
-function edBanner(b){const up=(k,max)=>()=>picker(false,async f=>{b[k]=(await take(f[0],'banner',[['',max]],b.color)).src;edBanner(b)});
+function edBanner(b){const up=(k,max)=>()=>picker(false,async f=>{b[k]=(await take(f[0],'banner',[['',max]],b.color,b.layout==='orbit')).src;edBanner(b)});
   const slot=(k,t,size,max)=>el('div',{class:'cover'},b[k]?el('img',{src:src(b[k]),alt:''}):el('div',{class:'no'},'بدون صورة'),el('div',{},el('h3',{},t),el('div',{class:'row',style:'margin-top:8px'},el('button',{class:'b',type:'button',onclick:up(k,max)},b[k]?'غيّرها':'ارفع صورة'),b[k]&&el('button',{class:'b red',type:'button',onclick(){b[k]='';touch();edBanner(b)}},'شيلها')),el('p',{},size)));
   panel('بانر',remove(D.banners,b,'البانر اتحذف من القائمة'),
-    slot('img','صورة الكمبيوتر','2240×1120. سيب الكلام المهم في النص لأن الأطراف ممكن تتقص.',2240),slot('imgM','صورة الجوال','1080×1440. لو سبتها فاضية بنستخدم صورة الكمبيوتر.',1440),
-    choose('شكل الصورة',b,'layout',[['full','تملا البانر كله'],['side','جنب الكلام']]),
+    slot('img','صورة الكمبيوتر','2240×1120. سيب الكلام المهم في النص لأن الأطراف ممكن تتقص. لو اخترت شكل الكروت، ارفع صورتك PNG من غير خلفية.',2240),slot('imgM','صورة الجوال','1080×1440. لو سبتها فاضية بنستخدم صورة الكمبيوتر.',1440),
+    choose('شكل الصورة',b,'layout',[['full','تملا البانر كله'],['side','جنب الكلام'],['orbit','صورة مفرّغة وحولها كروت المشاريع']]),
     el('p',{class:'note'},'لو التصميم مكتوب عليه كل حاجة، سيب الكلام تحت فاضي وحط الرابط بس. ولو مفيش صورة، البانر بيظهر بلونك وعلامتك المتحركة.'),
     two('كلمة صغيرة في الأول',b,'tag'),two('العنوان',b,'title',{placeholder:'خصم 20% على الهويات البصرية'}),two('التفاصيل',b,'text',{area:3}),
     el('div',{class:'g2'},two('كلام الزر',b,'btn',{placeholder:'احجز مكانك'}),field('الزر يفتح إيه',b,'link',{dir:'ltr',placeholder:'https://',list:'links'})),el('datalist',{id:'links'},[['#contact','قسم التواصل'],['#work','قسم الأعمال'],['https://wa.me/','واتساب: اكتب رقمك بعدها']].map(([v,t])=>el('option',{value:v},t))),

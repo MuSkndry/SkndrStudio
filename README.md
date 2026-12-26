@@ -14,6 +14,7 @@ Plain HTML, CSS and JavaScript with no build step. To run it on a computer, star
 | `admin/` | Control panel. Saving needs a GitHub key limited to this repository (Contents: read and write) |
 | `index.html`, `content.js` | Fixed page text, Arabic and English |
 | `app.js`, `fx.js`, `sound.js` | Page, playful motion, motion sounds |
+| `orbit.js` | First banner: the portrait with project cards flying around it |
 | `style.css` | Colours and sizes |
 | `reel.mp4`, `reel-ar.mp4` | Showreel, English and Arabic |
 | `share.jpg` | Picture shown when the link is shared |

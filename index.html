@@ -21,11 +21,11 @@
 <meta property="og:description" content="هويات بصرية وتغليف وحملات وموشن.">
 <meta property="og:locale" content="ar_SA">
 <meta property="og:locale:alternate" content="en_US">
-<meta property="og:image" content="https://muskndry.github.io/SkndrStudio/share.jpg?v=2">
+<meta property="og:image" content="https://muskndry.github.io/SkndrStudio/share.jpg?v=3">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="محمد سكندري، مدير فني، وأيقونة SKNDR">
+<meta property="og:image:alt" content="محمد سكندري وحوله كروت مشاريعه">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="data/site.json" as="fetch" crossorigin>
 <link rel="stylesheet" href="style.css">
@@ -44,7 +44,7 @@ setTimeout(function(){d.classList.remove('loading')},8000)})();
 <header><h1><svg viewBox="70 69 475 88" role="img" aria-label="SKNDR Studio"><path id="logo"/></svg></h1>
   <div><button type="button" id="snd" aria-pressed="false" data-l="lSnd" aria-label="أصوات الحركة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="w" d="M15 9.5q2 2.5 0 5M17.5 7q4 5 0 10"/><path class="m" d="M15.5 9.5l5 5M20.500 9.5l-5 5"/></svg></button><button type="button" id="mode" data-l="lMode" aria-label="الوضع الداكن أو الفاتح"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path class="f" d="M12 3.500a8.500 8.500 0 0 1 0 17Z"/></svg></button><button type="button" id="lang" lang="en">EN</button></div></header>
 
-<section id="banner" data-l="lBanner" aria-label="البانر الرئيسي"><canvas id="dots" aria-hidden="true"></canvas><div id="slides"></div><div id="pips"></div><p id="hint" aria-hidden="true"></p></section>
+<section id="banner" data-l="lBanner" aria-label="البانر الرئيسي"><canvas id="orbit" aria-hidden="true"></canvas><canvas id="dots" aria-hidden="true"></canvas><div id="slides"></div><div id="pips"></div><p id="hint" aria-hidden="true"></p></section>
 
 <section id="stats" data-l="lStats" aria-label="أرقام"></section>
 
@@ -116,6 +116,7 @@ setTimeout(function(){d.classList.remove('loading')},8000)})();
 <script src="content.js"></script>
 <script src="sound.js"></script>
 <script src="fx.js"></script>
+<script src="orbit.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
