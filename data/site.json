@@ -1,0 +1,841 @@
+{
+ "banners": [
+  {
+   "id": "intro",
+   "show": true,
+   "until": "",
+   "tag": {
+    "ar": "مدير فني",
+    "en": "Art director"
+   },
+   "title": {
+    "ar": "محمد سكندري",
+    "en": "Muhammad Skndry"
+   },
+   "text": {
+    "ar": "أبني هويات بصرية وتغليفًا وحملات، وأصمّم حركتها. أبدأ من فكرة واحدة واضحة، ثم أبني النظام حولها.",
+    "en": "I build brand identities, packaging and campaigns, and design how they move. I start with one clear idea, then build the system around it."
+   },
+   "btn": {
+    "ar": "شاهد الأعمال",
+    "en": "See the work"
+   },
+   "link": "#work",
+   "color": "#1c1c1d",
+   "img": "img/me-dark.webp",
+   "imgM": "img/me-dark-s.webp",
+   "layout": "side"
+  }
+ ],
+ "stats": [
+  {
+   "n": 16,
+   "label": {
+    "ar": "سنة خبرة",
+    "en": "years of experience"
+   }
+  },
+  {
+   "n": 400,
+   "label": {
+    "ar": "مشروع",
+    "en": "projects"
+   }
+  },
+  {
+   "n": 1000,
+   "label": {
+    "ar": "عميل",
+    "en": "clients"
+   }
+  },
+  {
+   "n": 7,
+   "label": {
+    "ar": "دول مختلفة",
+    "en": "different countries"
+   }
+  }
+ ],
+ "groups": [
+  {
+   "id": "brand",
+   "name": {
+    "ar": "هويات وحملات",
+    "en": "Brands and campaigns"
+   }
+  },
+  {
+   "id": "learn",
+   "name": {
+    "ar": "علوم وتعليم",
+    "en": "Science and teaching"
+   }
+  }
+ ],
+ "projects": [
+  {
+   "id": "egytal",
+   "show": true,
+   "featured": true,
+   "group": "brand",
+   "name": {
+    "ar": "إيجيتال إكسبو",
+    "en": "EgytalExpo"
+   },
+   "year": "2024",
+   "kind": {
+    "ar": "هوية بصرية",
+    "en": "Brand identity"
+   },
+   "line": {
+    "ar": "هوية لاستوديو إبداعي، مبنية من أقواس وشرارة واحدة.",
+    "en": "An identity for a creative studio, built from arcs and a single spark."
+   },
+   "story": {
+    "ar": "إيجيتال استوديو إبداعي في مصر، شعاره «Collaborate for innovation».\nالرمز مبني من أرباع دوائر متحدة المركز، مرصوصة ومقصوصة على شبكة واحدة، ونجمة بأربعة أطراف تدلّ على المدخل. الأقواس نفسها تتحوّل إلى إطارات وأعلام وخلفيات، فيبقى النظام معروفًا حتى لو غاب الشعار.",
+    "en": "Egytal is a full-service creative studio in Egypt. Its line is “Collaborate for innovation”.\nThe symbol comes from concentric quarter circles, stacked and cut on a shared grid, with a four-point star leading the way in. The same arcs open up into frames, flags and backgrounds, so the system stays recognisable without the logo in view."
+   },
+   "link": "https://www.behance.net/gallery/205601665/EgytalExpo",
+   "color": "#1f4a55",
+   "pics": [
+    {
+     "src": "img/egytal-07.webp",
+     "w": 1200,
+     "h": 800
+    },
+    {
+     "src": "img/egytal-03.webp",
+     "w": 1200,
+     "h": 800
+    },
+    {
+     "src": "img/egytal-02.webp",
+     "w": 1200,
+     "h": 800
+    },
+    {
+     "src": "img/egytal-09.webp",
+     "w": 1200,
+     "h": 800
+    },
+    {
+     "src": "img/egytal-12.webp",
+     "w": 1200,
+     "h": 800
+    },
+    {
+     "src": "img/egytal-13.webp",
+     "w": 1200,
+     "h": 800
+    },
+    {
+     "src": "img/egytal-14.webp",
+     "w": 1600,
+     "h": 1600
+    },
+    {
+     "src": "img/egytal-11.webp",
+     "w": 1200,
+     "h": 800
+    }
+   ]
+  },
+  {
+   "id": "naxu",
+   "show": true,
+   "featured": true,
+   "group": "brand",
+   "name": {
+    "ar": "ناكسو",
+    "en": "Naxu"
+   },
+   "year": "2022",
+   "kind": {
+    "ar": "هوية بصرية",
+    "en": "Brand identity"
+   },
+   "line": {
+    "ar": "قطرة نفط وجدناها داخل حرف n.",
+    "en": "A drop of oil, found inside the letter n."
+   },
+   "story": {
+    "ar": "هوية لشركة تكرير نفط في الكويت.\nالفكرة بدأت من لحظة خروج القطرة من الأنبوب: ذراع حرف n صارت هي الانسكاب، والنقطة تحتها صارت القطرة. وعند عكس الشكل يكتمل النصفان ويصيران رمزًا. الذهبي والفحمي يجمعان الهوية من خوذة السلامة إلى واجهة المبنى.",
+    "en": "An identity for an oil-refining company in Kuwait.\nThe concept starts with the moment a drop leaves the pipe. The arm of the n becomes the pour and the dot below it becomes the drop. Mirrored, the two halves close into the symbol. Gold and charcoal hold it together from a safety helmet to a building façade."
+   },
+   "link": "https://www.behance.net/gallery/143324349/NAXU",
+   "color": "#d9b05f",
+   "pics": [
+    {
+     "src": "img/naxu-08.webp",
+     "w": 2400,
+     "h": 1800
+    },
+    {
+     "src": "img/naxu-05.webp",
+     "w": 1600,
+     "h": 1200
+    },
+    {
+     "src": "img/naxu-04.webp",
+     "w": 2400,
+     "h": 1800
+    },
+    {
+     "src": "img/naxu-07.webp",
+     "w": 2400,
+     "h": 1800
+    },
+    {
+     "src": "img/naxu-09.webp",
+     "w": 1600,
+     "h": 1200
+    },
+    {
+     "src": "img/naxu-03.webp",
+     "w": 2400,
+     "h": 1800
+    },
+    {
+     "src": "img/naxu-10.webp",
+     "w": 1600,
+     "h": 1200
+    }
+   ]
+  },
+  {
+   "id": "cuscino",
+   "show": true,
+   "featured": true,
+   "group": "brand",
+   "name": {
+    "ar": "كوشينو",
+    "en": "Cuscino"
+   },
+   "year": "",
+   "kind": {
+    "ar": "شعار وتغليف",
+    "en": "Logo and packaging"
+   },
+   "line": {
+    "ar": "تغليف مفروشات يشرح نفسه من نظرة.",
+    "en": "Bedding packaging that explains itself in one glance."
+   },
+   "story": {
+    "ar": "شعار وبطاقات تغليف لكوشينو، علامة مفروشات شعارها «Touch the softness».\nكل بطاقة تعطي نصفها للمنتج ونصفها للحجّة: اسم يُقرأ من آخر المحل، وثلاث فوائد كأيقونات، ثم العناية والمقاس. الأحمر هو الذي يشير. وكل وسادة في المجموعة تأخذ البناء نفسه وعنوانها الخاص.",
+    "en": "Logo and pack inserts for Cuscino, a bedding brand with the line “Touch the softness”.\nEach insert gives the product half the sheet and the argument the other half: a name you can read across a shop, three benefits as icons, then care and sizing. Red does the pointing. Every pillow can take the same structure and still have its own headline."
+   },
+   "link": "",
+   "color": "#6b2032",
+   "pics": [
+    {
+     "src": "img/cuscino-foam.webp",
+     "w": 2400,
+     "h": 1440
+    },
+    {
+     "src": "img/cuscino-feather.webp",
+     "w": 2400,
+     "h": 1440
+    }
+   ]
+  },
+  {
+   "id": "sahl",
+   "show": true,
+   "featured": false,
+   "group": "brand",
+   "name": {
+    "ar": "سهل صفا",
+    "en": "Sahl Safa"
+   },
+   "year": "2022",
+   "kind": {
+    "ar": "هوية بصرية",
+    "en": "Brand identity"
+   },
+   "line": {
+    "ar": "ورقة وأسهم الدخول والخروج وحرف S في طيّة واحدة.",
+    "en": "Paper, entry and exit arrows and the letter S in one fold."
+   },
+   "story": {
+    "ar": "هوية لخدمة تخليص معاملات في دبي.\nالرمز يطوي ثلاث أفكار معًا: ورقة المعاملة، وسهمي الدخول والخروج في ختم التأشيرة، والحرف الأول S. الأحمر والأخضر والأسود يربطونه بالإمارات.",
+    "en": "An identity for a document-clearing service in Dubai.\nThe symbol folds three ideas together: a sheet of paper, the entry and exit arrows of a visa stamp, and the initial S. Red, green and black tie it to the United Arab Emirates."
+   },
+   "link": "https://www.behance.net/gallery/151433605/Sahl-Safa",
+   "color": "#8e1f24",
+   "pics": [
+    {
+     "src": "img/sahl-09.webp",
+     "w": 2400,
+     "h": 1800
+    },
+    {
+     "src": "img/sahl-05.webp",
+     "w": 1600,
+     "h": 1200
+    },
+    {
+     "src": "img/sahl-01.webp",
+     "w": 2400,
+     "h": 1800
+    },
+    {
+     "src": "img/sahl-04.webp",
+     "w": 2400,
+     "h": 1800
+    },
+    {
+     "src": "img/sahl-06.webp",
+     "w": 1600,
+     "h": 1200
+    },
+    {
+     "src": "img/sahl-08.webp",
+     "w": 1600,
+     "h": 1200
+    }
+   ]
+  },
+  {
+   "id": "bakery",
+   "show": true,
+   "featured": true,
+   "group": "brand",
+   "name": {
+    "ar": "بيكري هت",
+    "en": "Bakery Hut"
+   },
+   "year": "2022",
+   "kind": {
+    "ar": "هوية وتغليف",
+    "en": "Identity and packaging"
+   },
+   "line": {
+    "ar": "مونوغرام طري ودعوة من كلمتين: taste it.",
+    "en": "A soft monogram and a two-word invitation: taste it."
+   },
+   "story": {
+    "ar": "هوية لمخبز.\nحرفا b و h يتشاركان ساقًا واحدة داخل معيّن مستدير مثل العجين. الأزرق الفاتح والخوخي والوردي يبقون العلامة خفيفة، وعلى الورق البني تنزل إلى لون واحد غامق مع مخبوزات مرسومة باليد.",
+    "en": "An identity for a bakery.\nThe b and the h share one stem inside a rounded, dough-like diamond. Pastel blue, peach and rose keep the brand light, and on kraft paper it drops to a single dark brown with hand-drawn pastries."
+   },
+   "link": "https://www.behance.net/gallery/149285939/Bakery-Hut",
+   "color": "#d7e4eb",
+   "pics": [
+    {
+     "src": "img/bakery-04.webp",
+     "w": 2000,
+     "h": 1600
+    },
+    {
+     "src": "img/bakery-07.webp",
+     "w": 2000,
+     "h": 1600
+    },
+    {
+     "src": "img/bakery-01.webp",
+     "w": 1600,
+     "h": 1280
+    },
+    {
+     "src": "img/bakery-05.webp",
+     "w": 2000,
+     "h": 1600
+    },
+    {
+     "src": "img/bakery-03.webp",
+     "w": 1600,
+     "h": 1280
+    },
+    {
+     "src": "img/bakery-06.webp",
+     "w": 1600,
+     "h": 1280
+    }
+   ]
+  },
+  {
+   "id": "samaa",
+   "show": true,
+   "featured": false,
+   "group": "brand",
+   "name": {
+    "ar": "مدارس سماء الإبداع",
+    "en": "Samaa Al-ebdaa Schools"
+   },
+   "year": "",
+   "kind": {
+    "ar": "إخراج فني لحملة",
+    "en": "Campaign art direction"
+   },
+   "line": {
+    "ar": "بوسترات وبانر لليوم العالمي للغة العربية.",
+    "en": "Posters and a banner for World Arabic Language Day."
+   },
+   "story": {
+    "ar": "حملة لمدارس سماء الإبداع في اليوم العالمي للغة العربية.\nكل بوستر يجمع سطر خط عربي مع شيء واحد ولون واحد: القلم والمحبرة، وفناء النخيل، وغصن الزيتون، والكتاب المفتوح. وتتكرر في الأربعة دائرة وخط رأسي رفيع وعمود مثلثات صغيرة، فتُقرأ كمجموعة واحدة.",
+    "en": "A campaign for Samaa Al-ebdaa Schools marking World Arabic Language Day.\nEach poster pairs one line of calligraphy with one object and one colour: the pen and inkwell, the palm courtyard, the olive branch, the open book. A disc, a fine vertical rule and a column of small triangles repeat across all four, so they read as a set."
+   },
+   "link": "",
+   "color": "#eee3cf",
+   "pics": [
+    {
+     "src": "img/samaa-original.webp",
+     "w": 1920,
+     "h": 1080
+    },
+    {
+     "src": "img/samaa-cam1.webp",
+     "w": 1080,
+     "h": 1350
+    },
+    {
+     "src": "img/samaa-cam2.webp",
+     "w": 1080,
+     "h": 1350
+    },
+    {
+     "src": "img/samaa-cam3.webp",
+     "w": 1080,
+     "h": 1350
+    },
+    {
+     "src": "img/samaa-cam4.webp",
+     "w": 1080,
+     "h": 1350
+    }
+   ]
+  },
+  {
+   "id": "oligo",
+   "show": true,
+   "featured": false,
+   "group": "brand",
+   "name": {
+    "ar": "أوليجو",
+    "en": "Oligo"
+   },
+   "year": "2022",
+   "kind": {
+    "ar": "هوية بصرية",
+    "en": "Brand identity"
+   },
+   "line": {
+    "ar": "ثلاثة حروف صارت ثلاثة أشكال مصمتة.",
+    "en": "Three initials reduced to three solid shapes."
+   },
+   "story": {
+    "ar": "هوية لشركة أوليجو للاستثمار العقاري.\nالحروف O و P و I اختُصرت إلى نصفي دائرة وعمود. النتيجة علامة معمارية ثابتة بالفحمي والأخضر الهادئ والرملي، تعمل شعارًا ونافذة للصور وعنصرًا للمنشورات.",
+    "en": "An identity for Oligo Professional Investment, a company investing in real estate.\nO, P and I are cut down to two half-rounds and a bar. The result is a steady, architectural mark in charcoal, sage and sand that works as a logo, a window for images and a graphic for social posts."
+   },
+   "link": "https://www.behance.net/gallery/144539155/OLIGO",
+   "color": "#f9dcc5",
+   "pics": [
+    {
+     "src": "img/oligo-01.webp",
+     "w": 2400,
+     "h": 1800
+    },
+    {
+     "src": "img/oligo-03.webp",
+     "w": 1600,
+     "h": 1200
+    },
+    {
+     "src": "img/oligo-08.webp",
+     "w": 2400,
+     "h": 1800
+    },
+    {
+     "src": "img/oligo-06.webp",
+     "w": 2400,
+     "h": 1800
+    },
+    {
+     "src": "img/oligo-02.webp",
+     "w": 1600,
+     "h": 1200
+    }
+   ]
+  },
+  {
+   "id": "lumit",
+   "show": true,
+   "featured": false,
+   "group": "brand",
+   "name": {
+    "ar": "لوميت",
+    "en": "Lumit"
+   },
+   "year": "2022",
+   "kind": {
+    "ar": "هوية وأيقونة تطبيق",
+    "en": "Identity and app icon"
+   },
+   "line": {
+    "ar": "ثقل الخط القوطي على علامة مولودة للشاشة.",
+    "en": "Blackletter weight on a screen-first brand."
+   },
+   "story": {
+    "ar": "هوية لتطبيق تقني شعاره «Keep it simple».\nالحرف الأول يستعير السميك والرفيع من القلم العريض، ثم يستقر في شكل مضغوط يصمد في مقاس أيقونة التطبيق. والتدرّج من التركواز إلى الأخضر يكمل الباقي.",
+    "en": "An identity for an IT app with the line “Keep it simple”.\nThe initial borrows the thick and thin of a broad-nib pen, then settles into a compact shape that holds up at app-icon size. A teal-to-green gradient does the rest."
+   },
+   "link": "https://www.behance.net/gallery/145323487/LUMIT",
+   "color": "#19a3a6",
+   "pics": [
+    {
+     "src": "img/lumit-03.webp",
+     "w": 2400,
+     "h": 1800
+    },
+    {
+     "src": "img/lumit-04.webp",
+     "w": 2400,
+     "h": 1800
+    },
+    {
+     "src": "img/lumit-02.webp",
+     "w": 1600,
+     "h": 1200
+    },
+    {
+     "src": "img/lumit-06.webp",
+     "w": 1600,
+     "h": 1600
+    }
+   ]
+  },
+  {
+   "id": "bnr",
+   "show": true,
+   "featured": true,
+   "group": "brand",
+   "name": {
+    "ar": "ملصقات BNR",
+    "en": "BNR Labels"
+   },
+   "year": "",
+   "kind": {
+    "ar": "رسوم مولّدة بالذكاء الاصطناعي",
+    "en": "AI-generated illustration series"
+   },
+   "line": {
+    "ar": "مجموعة رسوم تبدو كأنها من يد واحدة.",
+    "en": "Label illustrations that look like they came from one hand."
+   },
+   "story": {
+    "ar": "مجموعة رسوم للملصقات، كل رسم فيها مبني على كائن واحد والنباتات التي تخصّ اسمه: صقر بين النخيل لسلطان، وعنقاء لنيران، ونحلة في الزعفران.\nالصور مولّدة بالذكاء الاصطناعي. والإخراج هو ما يجمعها: سماكة خط واحدة، وحبر بنّي واحد، وإطار شبه متماثل، ومساحة الورق الهادئة نفسها حول كل مشهد.",
+    "en": "A set of label illustrations, each built around one creature and the plants that belong to its name: a falcon among palms for Sultan, a phoenix for Niran, a bee in crocus for Saffron.\nThe images are AI-generated. The direction is in what holds them together: one line weight, one brown ink, near-symmetrical framing and the same margin of quiet paper around every scene."
+   },
+   "link": "",
+   "color": "#f6ecda",
+   "pics": [
+    {
+     "src": "img/bnr-sultan.webp",
+     "w": 2048,
+     "h": 2048
+    },
+    {
+     "src": "img/bnr-niran.webp",
+     "w": 2048,
+     "h": 2048
+    },
+    {
+     "src": "img/bnr-saffron.webp",
+     "w": 2048,
+     "h": 2048
+    },
+    {
+     "src": "img/bnr-malek.webp",
+     "w": 2048,
+     "h": 2048
+    },
+    {
+     "src": "img/bnr-rain.webp",
+     "w": 1600,
+     "h": 1600
+    },
+    {
+     "src": "img/bnr-smoke.webp",
+     "w": 1600,
+     "h": 1600
+    },
+    {
+     "src": "img/bnr-coffeean.webp",
+     "w": 1600,
+     "h": 1600
+    },
+    {
+     "src": "img/bnr-oudbouquet.webp",
+     "w": 1600,
+     "h": 1600
+    }
+   ]
+  },
+  {
+   "id": "league",
+   "show": true,
+   "featured": true,
+   "group": "learn",
+   "name": {
+    "ar": "دوري أبطال العلوم",
+    "en": "Science Champions League"
+   },
+   "year": "",
+   "kind": {
+    "ar": "لعبة أسئلة للفصل",
+    "en": "Classroom quiz game"
+   },
+   "line": {
+    "ar": "بطولة علوم للفصل كله من شاشة واحدة.",
+    "en": "A science tournament for the whole class, run from one screen."
+   },
+   "story": {
+    "ar": "الفرق تختار أسماءها وتلعب بالدور وتكسب نقاطًا على كل إجابة صحيحة. والمعلّم يدير كل شيء من شاشة الفصل، بمؤقّت لكل سؤال وجدول يتوّج البطل.\nفيها ثلاث طرق للعب: تحدّي الأبطال، وجولة سريعة اسمها برق العلوم، وكنز العلوم. صمّمتها وكتبتها لطلابي، واستعنت بالذكاء الاصطناعي في برمجتها.",
+    "en": "Teams pick a name, take turns and win points for every right answer. The teacher runs it all from the classroom display, with a timer on each question and a table that crowns the champion.\nThere are three ways to play: the Champions Challenge, a fast round called Science Lightning, and Science Treasure. I designed it, wrote it for my pupils and used AI to help program it."
+   },
+   "link": "",
+   "color": "#231a33",
+   "pics": [
+    {
+     "src": "img/league-home.webp",
+     "w": 2560,
+     "h": 1593
+    },
+    {
+     "src": "img/league-q.webp",
+     "w": 2560,
+     "h": 1593
+    },
+    {
+     "src": "img/league-right.webp",
+     "w": 1600,
+     "h": 996
+    },
+    {
+     "src": "img/league-bolt.webp",
+     "w": 1600,
+     "h": 996
+    },
+    {
+     "src": "img/league-treasure.webp",
+     "w": 1600,
+     "h": 996
+    },
+    {
+     "src": "img/league-champ.webp",
+     "w": 2560,
+     "h": 1593
+    }
+   ]
+  },
+  {
+   "id": "smallworld",
+   "show": true,
+   "featured": false,
+   "group": "learn",
+   "name": {
+    "ar": "العالم الصغير",
+    "en": "Small World"
+   },
+   "year": "",
+   "kind": {
+    "ar": "مغامرة علوم للصفوف الأولى",
+    "en": "Science adventure for early primary"
+   },
+   "line": {
+    "ar": "خمسة عوالم صغيرة، كل عالم موضوع علمي.",
+    "en": "Five small worlds, each one a science topic."
+   },
+   "story": {
+    "ar": "لعبة مغامرة للصفوف الأولى. الأطفال يعبرون خريطة من مدينة السلامة إلى عالم المستكشف، ويجيبون عن تحديات قصيرة في كل مكان، ويجمعون النجوم.\nشخصية المعلّم ترافقهم بلغة عربية بسيطة. واستعنت بالذكاء الاصطناعي في برمجة اللعبة.",
+    "en": "An adventure game for the first years of primary school. Children cross a map from the City of Safety to the Explorer’s World, answer short challenges in each place and collect stars as they go.\nA teacher character walks them through it in simple Arabic. I used AI to help program the game."
+   },
+   "link": "",
+   "color": "#97d6fe",
+   "pics": [
+    {
+     "src": "img/small-home.webp",
+     "w": 2560,
+     "h": 1600
+    },
+    {
+     "src": "img/small-map.webp",
+     "w": 2560,
+     "h": 1600
+    },
+    {
+     "src": "img/small-w1.webp",
+     "w": 2560,
+     "h": 1600
+    },
+    {
+     "src": "img/small-w2.webp",
+     "w": 1600,
+     "h": 1000
+    },
+    {
+     "src": "img/small-w3.webp",
+     "w": 1600,
+     "h": 1000
+    },
+    {
+     "src": "img/small-w4.webp",
+     "w": 1600,
+     "h": 1000
+    },
+    {
+     "src": "img/small-w5.webp",
+     "w": 1600,
+     "h": 1000
+    }
+   ]
+  },
+  {
+   "id": "motqin",
+   "show": true,
+   "featured": true,
+   "group": "learn",
+   "name": {
+    "ar": "مُتقن",
+    "en": "Motqin"
+   },
+   "year": "",
+   "kind": {
+    "ar": "تطبيق تدريب على العلوم",
+    "en": "Science practice app"
+   },
+   "line": {
+    "ar": "473 سؤالًا مرتّبة كرحلة.",
+    "en": "473 questions, laid out as a journey."
+   },
+   "story": {
+    "ar": "مُتقن يأخذ طلاب الصف الثالث والرابع في كتاب العلوم محطة بعد محطة. كل محطة مجموعة أسئلة قصيرة وإجابتها تظهر فورًا.\nيرى الطالب تقدّمه، ويرجع لأخطائه، ويحوّل الشاشة إلى الوضع الداكن مساءً. واستعنت بالذكاء الاصطناعي في برمجته.",
+    "en": "Motqin takes grade 3 and grade 4 pupils through their science book one stop at a time. Each stop is a short set of questions with an answer straight away.\nPupils can see their progress, go back over mistakes and switch to a dark screen in the evening. I used AI to help program it."
+   },
+   "link": "https://muskndry.github.io/Motqin/",
+   "color": "#3a56c9",
+   "pics": [
+    {
+     "src": "img/motqin-hero.webp",
+     "w": 2400,
+     "h": 1500
+    },
+    {
+     "src": "img/motqin-day.webp",
+     "w": 2400,
+     "h": 1500
+    }
+   ]
+  },
+  {
+   "id": "moeen",
+   "show": true,
+   "featured": false,
+   "group": "learn",
+   "name": {
+    "ar": "مُعين",
+    "en": "Moeen"
+   },
+   "year": "",
+   "kind": {
+    "ar": "مساعد للمعلّمين",
+    "en": "Assistant for teachers"
+   },
+   "line": {
+    "ar": "ورق الفصل كله جاهز في دقائق.",
+    "en": "The paperwork of a class, ready in minutes."
+   },
+   "story": {
+    "ar": "مُعين يصنع الشهادات ورسائل أولياء الأمور وخطط الدعم من اختيارات قليلة، ثم يسلّمك شيئًا جاهزًا للطباعة أو الإرسال.\nيعمل على الجوال كما يعمل على الكمبيوتر، لأن أغلب هذا الشغل يتم هناك. واستعنت بالذكاء الاصطناعي في برمجته. الأسماء الظاهرة هنا أمثلة.",
+    "en": "Moeen makes certificates, messages to parents and support plans from a few choices, then hands over something ready to print or send.\nIt works on a phone as well as a computer, because that is where most of this work gets done. I used AI to help program it. Names shown here are examples."
+   },
+   "link": "https://muskndry.github.io/moeen/",
+   "color": "#e6e0f6",
+   "pics": [
+    {
+     "src": "img/moeen-home.webp",
+     "w": 2560,
+     "h": 1600
+    },
+    {
+     "src": "img/moeen-phone.webp",
+     "w": 2400,
+     "h": 1350
+    },
+    {
+     "src": "img/moeen-cert.webp",
+     "w": 2560,
+     "h": 1600
+    },
+    {
+     "src": "img/moeen-msg.webp",
+     "w": 1600,
+     "h": 1000
+    },
+    {
+     "src": "img/moeen-plan.webp",
+     "w": 1600,
+     "h": 1000
+    }
+   ]
+  },
+  {
+   "id": "mijhari",
+   "show": true,
+   "featured": false,
+   "group": "learn",
+   "name": {
+    "ar": "مجهري",
+    "en": "Mijhari"
+   },
+   "year": "",
+   "kind": {
+    "ar": "مذكرات علوم، الصفوف 3 إلى 6",
+    "en": "Science notes, grades 3 to 6"
+   },
+   "line": {
+    "ar": "مذكرات تشرح بالصورة قبل الكلام.",
+    "en": "Science notes that explain by showing."
+   },
+   "story": {
+    "ar": "سلسلة مذكرات علوم عربية للصفوف من الثالث إلى السادس، شعارها «اكتشف العلوم، افهم الحياة».\nكل وحدة لها الترتيب نفسه: شرح قصير، ثم خريطة مرسومة، ثم أسئلة مع دليل إجابة. المجهر يظهر في كل الأغلفة، ولكل وحدة لونها. واستعنت بالذكاء الاصطناعي في كتابة الشرح.",
+    "en": "A series of Arabic science notes for grades 3 to 6, under the line “Discover science, understand life”.\nEvery unit has the same clear order: a short explanation, a visual map, then questions with an answer guide. The microscope runs through the covers, and each unit gets its own colour. I used AI to help write the explanations."
+   },
+   "link": "",
+   "color": "#cfc4ea",
+   "pics": [
+    {
+     "src": "img/mijhari-hero.webp",
+     "w": 2400,
+     "h": 1050
+    },
+    {
+     "src": "img/mijhari-units.webp",
+     "w": 2400,
+     "h": 2160
+    },
+    {
+     "src": "img/mijhari-map.webp",
+     "w": 1700,
+     "h": 529
+    },
+    {
+     "src": "img/mijhari-map2.webp",
+     "w": 1600,
+     "h": 449
+    },
+    {
+     "src": "img/mijhari-q.webp",
+     "w": 1600,
+     "h": 883
+    },
+    {
+     "src": "img/mijhari-exp.webp",
+     "w": 1600,
+     "h": 911
+    }
+   ]
+  }
+ ]
+}

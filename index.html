@@ -10,6 +10,7 @@
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="fonts/readex-ar.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="canonical" href="https://muskndry.github.io/SkndrStudio/">
 <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121316" media="(prefers-color-scheme: dark)">
@@ -20,37 +21,53 @@
 <meta property="og:description" content="هويات بصرية وتغليف وحملات وموشن.">
 <meta property="og:locale" content="ar_SA">
 <meta property="og:locale:alternate" content="en_US">
-<meta property="og:image" content="https://muskndry.github.io/SkndrStudio/share.jpg">
+<meta property="og:image" content="https://muskndry.github.io/SkndrStudio/share.jpg?v=2">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="أيقونة SKNDR واسم محمد سكندري">
+<meta property="og:image:alt" content="محمد سكندري، مدير فني، وأيقونة SKNDR">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="data/site.json" as="fetch" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script>
 // language and mode are set before the first paint
 (function(){var d=document.documentElement,g=function(k){try{return localStorage.getItem(k)}catch(e){return null}};
-d.dataset.mode=g('skndr-mode')||d.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+d.dataset.mode=g('skndr-mode')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
 d.classList.add('loading');if(g('skndr-lang')==='en'){d.lang='en';d.dir='ltr'}
-setTimeout(function(){d.classList.remove('loading')},6000)})();
+setTimeout(function(){d.classList.remove('loading')},8000)})();
 </script>
 </head>
 <body>
-<div id="glow" aria-hidden="true"></div>
+<div id="ground" aria-hidden="true"><canvas id="cloth"></canvas></div>
+<div id="load" aria-hidden="true"><div id="icon"><svg viewBox="-560 -560 1120 1120"><path class="ln" pathLength="1"/><g transform="rotate(90)"><path class="bd" fill-rule="evenodd"/></g></svg><i></i></div></div>
 <main id="top">
-<section id="hero">
-  <header><svg viewBox="70 69 475 88" role="img" aria-label="SKNDR"><path id="logo"/></svg>
-    <div><button type="button" id="snd" aria-pressed="false" data-l="lSnd" aria-label="أصوات الحركة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="w" d="M15 9.5q2 2.5 0 5M17.5 7q4 5 0 10"/><path class="m" d="M15.5 9.5l5 5M20.500 9.5l-5 5"/></svg></button><button type="button" id="mode" data-l="lMode" aria-label="الوضع الداكن أو الفاتح"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path class="f" d="M12 3.500a8.500 8.500 0 0 1 0 17Z"/></svg></button><button type="button" id="lang" lang="en">EN</button></div></header>
-  <button type="button" id="icon" data-l="lIcon" aria-label="ارسم الأيقونة من جديد"><svg viewBox="-560 -560 1120 1120" aria-hidden="true"><path class="ln" pathLength="1"/><g transform="rotate(90)"><path class="bd" fill-rule="evenodd"/></g></svg><i></i></button>
-  <div class="tx"><h1 data-i="h1">محمد سكندري</h1><p class="dim" data-i="role">مدير فني</p>
-  <p data-i="intro">أبني هويات بصرية وتغليفًا وحملات، وأصمّم حركتها. أبدأ من فكرة واحدة واضحة، ثم أبني النظام حولها.</p>
-  <p class="row"><a class="btn dark" href="#work" data-i="see">شاهد الأعمال</a><a class="btn" href="#contact" data-i="nContact">تواصل</a></p></div>
-  <button type="button" class="card" id="play" data-l="lOpen" aria-label="شغّل الشوريل"><span class="pic"><img src="img/bakery-07-s.webp" alt=""><s><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7l-11 7z"/></svg></s></span><span class="cap"><b data-i="reelN">الشوريل</b><i data-i="sec">32 ثانية</i></span></button>
-</section>
+<header><h1><svg viewBox="70 69 475 88" role="img" aria-label="SKNDR Studio"><path id="logo"/></svg></h1>
+  <div><button type="button" id="snd" aria-pressed="false" data-l="lSnd" aria-label="أصوات الحركة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="w" d="M15 9.5q2 2.5 0 5M17.5 7q4 5 0 10"/><path class="m" d="M15.5 9.5l5 5M20.500 9.5l-5 5"/></svg></button><button type="button" id="mode" data-l="lMode" aria-label="الوضع الداكن أو الفاتح"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path class="f" d="M12 3.500a8.500 8.500 0 0 1 0 17Z"/></svg></button><button type="button" id="lang" lang="en">EN</button></div></header>
+
+<section id="banner" data-l="lBanner" aria-label="البانر الرئيسي"><canvas id="dots" aria-hidden="true"></canvas><div id="slides"></div><div id="pips"></div><p id="hint" aria-hidden="true"></p></section>
+
+<section id="stats" data-l="lStats" aria-label="أرقام"></section>
+
+<button type="button" class="card tilt" id="play" data-l="lOpen" aria-label="شغّل الشوريل" data-cur="cPlay"><span class="pic"><img src="reel-poster-ar.jpg" alt="" decoding="async"><s><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7l-11 7z"/></svg></s></span><span class="cap"><b data-i="reelN">الشوريل</b><i data-i="sec">32 ثانية</i></span></button>
 
 <section id="work">
-  <div class="hd"><h2 data-i="workT">أعمال مختارة</h2><div class="seg" role="group"><i></i><button type="button" data-set="0" aria-pressed="true" data-i="set0">هويات وحملات</button><button type="button" data-set="1" aria-pressed="false" data-i="set1">علوم وتعليم</button></div></div>
+  <div class="hd"><h2 data-i="workT">أعمال مختارة</h2><p class="dim" data-i="workP">اضغط على أي مشروع لتقرأ فكرته وترى صوره كاملة.</p></div>
   <div id="deck"></div>
+</section>
+
+<section id="all">
+  <div class="hd"><h2 data-i="allT">كل الأعمال</h2><div class="chips flt" role="group"></div></div>
+  <div id="list"></div>
+</section>
+
+<section id="serve">
+  <div class="hd"><h2 data-i="srvT">ماذا أقدّم</h2></div>
+  <div id="srv"></div>
+</section>
+
+<section id="logos">
+  <div class="hd"><h2 data-i="logT">شعارات صمّمتها</h2></div>
+  <div id="wall"></div>
 </section>
 
 <div class="duo">
@@ -68,31 +85,37 @@ setTimeout(function(){d.classList.remove('loading')},6000)})();
 </section>
 
 <section id="about" class="card">
-  <img src="img/portrait-close.webp" width="960" height="1100" loading="lazy" decoding="async" data-alt="lMe" alt="محمد سكندري">
+  <img src="img/me-search.webp" width="1100" height="1467" loading="lazy" decoding="async" alt="محمد سكندري وحوله كلمة بحث مكررة بالروسية">
   <div class="pad"><h2 data-i="say">أنا محمد سكندري، مدير فني ومعلّم علوم، أعيش في السعودية. أبحث للعلامة عن فكرة واحدة تخصّها، وأزيل كل ما يقف في طريقها.</h2>
-  <p data-i="abP">أعمل على العلامة من أول فكرة لآخر تطبيق: الشعار، والنظام حوله، والتغليف، والبوستر، والحركة. وأصمّم لطلابي ألعابًا وأدوات يتعلّمون بها. الذكاء الاصطناعي جزء من شغلي، والاختيار يظل شغلي أنا.</p></div>
+  <p data-i="abP">خبرتي أكثر من 16 سنة. أعمل على العلامة من أول فكرة لآخر تطبيق: الشعار، والنظام حوله، والتغليف، والبوستر، والحركة. وأصمّم لطلابي ألعابًا وأدوات يتعلّمون بها. الذكاء الاصطناعي جزء من شغلي، والاختيار يظل شغلي أنا.</p></div>
 </section>
 
-<section id="contact" class="card pad">
+<section id="contact" class="card">
+  <img src="img/me-vision.webp" width="1100" height="1375" loading="lazy" decoding="async" alt="عين خلف نظارة، وفيها عبارة: Your vision, our creative support">
+  <div class="pad">
   <h2 data-i="conT">لنبدأ مشروعك</h2>
   <h3 data-i="q1">ماذا تحتاج؟</h3><div class="chips" data-k="need" role="group"></div>
   <h3 data-i="q2">ما طابع العلامة؟</h3><div class="chips" data-k="mood" role="group"></div>
   <h3><label for="idea" data-i="q3">سطر عن فكرتك</label></h3>
-  <textarea id="idea" rows="2" data-p="ph" placeholder="مثال: مقهى جديد يحتاج هوية وتغليفًا"></textarea>
-  <p class="row"><a class="btn white" id="mail" href="mailto:muhammadlskndry@gmail.com" data-i="mail">أرسلها بالبريد</a><button class="btn line" id="copy" type="button" data-i="copy">انسخ الرسالة</button></p>
+  <textarea id="idea" rows="2" placeholder="مثال: مقهى جديد يحتاج هوية وتغليفًا"></textarea>
+  <p class="row"><a class="btn white" id="mail" href="mailto:muhammadlskndry@gmail.com" data-i="mail">أرسلها بالبريد</a><button class="btn line" id="copy" type="button" data-i="copy">انسخ الرسالة</button></p></div>
 </section>
 </div>
 <footer><span data-i="foot">محمد سكندري، مدير فني</span><bdi>muhammadlskndry@gmail.com</bdi><a href="https://www.behance.net/Muskndry" target="_blank" rel="noopener"><bdi>behance.net/Muskndry</bdi></a></footer>
 </main>
 
-<nav data-l="lDock" aria-label="أقسام الموقع"><i aria-hidden="true"></i><a href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7l8 7v9h-5v-6H9v6H4z"/></svg><span data-i="nHome">الرئيسية</span></a><a href="#work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v12H4zM7 4h10"/></svg><span data-i="nWork">الأعمال</span></a><a href="#mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M7 7h10v10H7z"/></svg><span data-i="nMark">العلامة</span></a><a href="#about"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8a4 4 0 1 0 8 0a4 4 0 1 0-8 0M4 21c0-9 16-9 16 0"/></svg><span data-i="nAbout">من أنا</span></a><a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11h-9l-4 4v-4H4z"/></svg><span data-i="nContact">تواصل</span></a></nav>
+<nav data-l="lDock" aria-label="أقسام الموقع"><i aria-hidden="true"></i><a href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7l8 7v9h-5v-6H9v6H4z"/></svg><span data-i="nHome">الرئيسية</span></a><a href="#work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v12H4zM7 4h10"/></svg><span data-i="nWork">الأعمال</span></a><a href="#serve"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 13h7v7h-7zM16.500 4v7M13 7.500h7M4 16.500h7"/></svg><span data-i="nServe">الخدمات</span></a><a href="#about"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8a4 4 0 1 0 8 0a4 4 0 1 0-8 0M4 21c0-9 16-9 16 0"/></svg><span data-i="nAbout">من أنا</span></a><a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11h-9l-4 4v-4H4z"/></svg><span data-i="nContact">تواصل</span></a></nav>
 
-<dialog id="pro" aria-labelledby="pn"><div class="top"><p><b id="pn"></b><span id="pk"></span></p><button type="button" class="btn x" data-i="close">إغلاق</button></div><div id="track" tabindex="0"></div><div class="bot"><p id="pd"></p><p id="dots"></p></div></dialog>
+<dialog id="pro" aria-labelledby="pn"><div class="top"><p><b id="pn"></b><span id="pk"></span></p><button type="button" class="btn x" data-i="close">إغلاق</button></div><div id="sheet" tabindex="-1"></div></dialog>
 <dialog id="reel" data-l="lReel" aria-label="الشوريل"><div class="top"><p><b data-i="reelN">الشوريل</b></p><button type="button" class="btn x" data-i="close">إغلاق</button></div><video controls playsinline preload="none" poster="reel-poster-ar.jpg" src="reel-ar.mp4"></video></dialog>
+<div id="peek" aria-hidden="true"></div>
+<div id="blob" aria-hidden="true"><i></i><b></b></div>
+<div id="toss" aria-hidden="true"></div>
 
 <script src="geo.js"></script>
 <script src="content.js"></script>
 <script src="sound.js"></script>
+<script src="fx.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

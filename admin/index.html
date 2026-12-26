@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>لوحة تحكم SKNDR Studio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self' https://api.github.com; frame-src 'self'; form-action 'none'; base-uri 'none'">
+<link rel="icon" href="../favicon-32.png">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<header><h1><img src="../icon-192.png" alt="">لوحة التحكم</h1><p id="state" role="status"></p><div><button id="see" class="b" type="button">معاينة</button><button id="pub" class="b main" type="button" disabled>انشر</button></div></header>
+<main><nav id="tabs" aria-label="أقسام اللوحة"></nav><div id="view"></div></main>
+<dialog id="edit"></dialog>
+<dialog id="show"><div class="bar"><button class="b" type="button" id="phone" aria-pressed="false">شكل الجوال</button><button class="b" type="button" id="shut">رجوع للتعديل</button></div><div id="stage"></div></dialog>
+<dialog id="key"><form method="dialog" id="keyf"><h2>ربط اللوحة بحسابك على GitHub</h2>
+<p>خطوة تعملها مرة واحدة، عشان محدش غيرك يقدر ينشر على الموقع.</p>
+<ol><li><a id="mk" target="_blank" rel="noopener">افتح صفحة المفتاح على GitHub</a>. أغلب الخانات هتلاقيها متعبية.</li><li>عند Repository access اختار <b dir="ltr">Only select repositories</b> وبعدها <b dir="ltr">SkndrStudio</b>.</li><li>اضغط <b dir="ltr">Generate token</b> وانسخ المفتاح.</li><li>الصقه هنا:</li></ol>
+<label>المفتاح<input id="tok" type="password" autocomplete="off" spellcheck="false" dir="ltr" placeholder="github_pat_..."></label>
+<label class="ck"><input type="checkbox" id="keep" checked><span>افتكره على الجهاز ده. سيبها لو الجهاز بتاعك إنت بس.</span></label>
+<p id="kerr" class="err" role="alert"></p>
+<div class="row"><button class="b main" type="submit" id="kgo">اربط</button><button class="b" type="button" id="kno">مش دلوقتي</button></div>
+<p class="note">المفتاح بيتحفظ في متصفحك إنت، وبيتبعت لـ GitHub بس. ما تبعتوش لحد.</p></form></dialog>
+<div id="toast" role="status" popover="manual"></div>
+<script src="admin.js"></script>
+</body>
+</html>
