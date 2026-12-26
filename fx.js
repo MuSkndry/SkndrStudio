@@ -53,13 +53,13 @@ const cloth=(()=>{
     g.strokeStyle=ln;g.lineWidth=1;g.beginPath();
     for(let j=0;j<K;j++){g.moveTo(px[j*M],py[j*M]);for(let i=1;i<M;i++)g.lineTo(px[j*M+i],py[j*M+i])}
     for(let i=0;i<K;i++){g.moveTo(px[i],py[i]);for(let j=1;j<M;j++)g.lineTo(px[j*M+i],py[j*M+i])}g.stroke()}
-  function tick(dt){let e=0;const c=Math.exp(-4.6*dt),lx=mx-ox*G,ly=my-oy*G,push=Math.min(1.5,.5+P.sp*.55);
+  function tick(dt){let e=0;const c=Math.exp(-5.6*dt),lx=mx-ox*G,ly=my-oy*G,push=Math.min(1.5,.5+P.sp*.55);
     for(let j=0;j<M;j++)for(let i=0;i<M;i++){const k=j*M+i;let ax=-dx[k]*150,ay=-dy[k]*150;
       // neighbours pull on each other, so a push travels
       let sx=0,sy=0,q=0;if(i){sx+=dx[k-1];sy+=dy[k-1];q++}if(i<K){sx+=dx[k+1];sy+=dy[k+1];q++}if(j){sx+=dx[k-M];sy+=dy[k-M];q++}if(j<K){sx+=dx[k+M];sy+=dy[k+M];q++}ax+=(sx-q*dx[k])*95;ay+=(sy-q*dy[k])*95;
       if(live){const ux=i*G+dx[k]-lx,uy=j*G+dy[k]-ly,d=Math.hypot(ux,uy)||1;if(d<210){const f=(1-d/210)**2*11000*push;ax+=ux/d*f;ay+=uy/d*f}}
       vx[k]=(vx[k]+ax*dt)*c;vy[k]=(vy[k]+ay*dt)*c;dx[k]+=vx[k]*dt;dy[k]+=vy[k]*dt;e=Math.max(e,Math.abs(vx[k])+Math.abs(vy[k]),live?0:Math.abs(dx[k])*4)}
-    draw();if(e<1.2){if(!live){cv.style.opacity=0;shown=false;dx.fill(0);dy.fill(0);vx.fill(0);vy.fill(0)}return false}return true}
+    draw();if(e<6){if(!live){cv.style.opacity=0;shown=false;dx.fill(0);dy.fill(0);vx.fill(0);vy.fill(0)}return false}return true}
   const wake=()=>{if(!shown){shown=true;cv.style.opacity=1}go(tick)};paint();
   addEventListener('scroll',()=>{if(live){live=false;go(tick)}},{passive:true});document.documentElement.addEventListener('pointerleave',()=>{live=false;if(shown)go(tick)});
   return{paint,move(){if(document.querySelector('dialog[open]'))return;mx=P.x+scrollX;my=P.y+scrollY;live=true;place();wake()},
